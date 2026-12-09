@@ -14,6 +14,9 @@ that project. Its SHA-256 is checked before loading; replace it only with a
 trusted artifact and set `LOAN_RISK_MODEL_PATH` and
 `LOAN_RISK_MODEL_SHA256` to the local path and matching hash.
 
+For field definitions, data roles, observed categories, and source cleaning
+rules, see the [loan default data dictionary](docs/data-dictionary.md).
+
 ## Run locally
 
 Python 3.11 or newer is required.
