@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Run a private, local loan default risk estimate."
+    />
+    <title>Loan Risk — Application assessment</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Loan Risk home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>loan<span class="brand-light">risk</span></span>
+      </a>
+      <div class="local-badge"><span></span> Private, local assessment</div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">LOAN DEFAULT MODEL</p>
+        <h1>Understand the risk.<br /><span>Make a considered decision.</span></h1>
+        <p class="intro-copy">
+          Enter an application to estimate its likelihood of default. Your
+          information is processed on this device and is not saved.
+        </p>
+      </section>
+
+      <div class="workspace">
+        <form id="application-form" class="form-card">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">APPLICATION DETAILS</p>
+              <h2>Borrower and loan profile</h2>
+            </div>
+            <span class="required-note">* Required</span>
+          </div>
+
+          <fieldset>
+            <legend><span>01</span> Borrower profile</legend>
+            <div class="fields">
+              <label>Age <span>*</span>
+                <input name="age" type="number" min="18" max="100" step="1" placeholder="35" required />
+              </label>
+              <label>Gender <span>*</span>
+                <select name="gender" required>
+                  <option value="" selected disabled>Select gender</option>
+                  <option>female</option><option>male</option>
+                </select>
+              </label>
+              <label>Marital status <span>*</span>
+                <select name="marital_status" required>
+                  <option value="" selected disabled>Select status</option>
+                  <option>single</option><option>married</option><option>divorced</option><option>widowed</option>
+                </select>
+              </label>
+              <label>Dependents <span>*</span>
+                <input name="dependents" type="number" min="0" step="1" placeholder="2" required />
+              </label>
+              <label>Education <span>*</span>
+                <select name="education" required>
+                  <option value="" selected disabled>Select education</option>
+                  <option>high school</option><option>bachelor</option><option>diploma</option><option>master</option><option value="phd">PhD</option>
+                </select>
+              </label>
+              <label>Region <span>*</span>
+                <select name="region" required>
+                  <option value="" selected disabled>Select region</option>
+                  <option>ashanti</option><option>central</option><option>eastern</option><option>greater accra</option><option>northern</option><option>volta</option><option>western</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span>02</span> Employment and finances</legend>
+            <div class="fields">
+              <label>Employment status <span>*</span>
+                <select name="employment_status" required>
+                  <option value="" selected disabled>Select status</option>
+                  <option>salaried</option><option>self-employed</option><option>student</option><option>unemployed</option><option>retired</option>
+                </select>
+              </label>
+              <label>Years employed <span>*</span>
+                <input name="years_employed" type="number" min="0" max="70" step="0.5" placeholder="5" required />
+              </label>
+              <label>Monthly income <span>*</span>
+                <span class="input-prefix"><i>GHS</i><input name="monthly_income_ghs" type="number" min="0" step="0.01" placeholder="6,500" required /></span>
+              </label>
+              <label>Existing debt <span>*</span>
+                <span class="input-prefix"><i>GHS</i><input name="existing_debt_ghs" type="number" min="0" step="0.01" placeholder="1,200" required /></span>
+              </label>
+              <label>Savings balance <span>*</span>
+                <span class="input-prefix"><i>GHS</i><input name="savings_balance_ghs" type="number" min="0" step="0.01" placeholder="4,000" required /></span>
+              </label>
+              <label>Owns a home <span>*</span>
+                <select name="owns_home" required><option value="" selected disabled>Select</option><option>yes</option><option>no</option></select>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span>03</span> Loan request</legend>
+            <div class="fields">
+              <label>Loan purpose <span>*</span>
+                <select name="loan_purpose" required>
+                  <option value="" selected disabled>Select purpose</option>
+                  <option>agriculture</option><option>business</option><option>education</option><option>home improvement</option><option>medical</option><option>personal</option><option>vehicle</option>
+                </select>
+              </label>
+              <label>Loan amount <span>*</span>
+                <span class="input-prefix"><i>GHS</i><input name="loan_amount_ghs" type="number" min="0.01" step="0.01" placeholder="20,000" required /></span>
+              </label>
+              <label>Loan term <span>*</span>
+                <span class="input-suffix"><input name="loan_term_months" type="number" min="1" step="1" placeholder="24" required /><i>months</i></span>
+              </label>
+              <label>Interest rate <span>*</span>
+                <span class="input-suffix"><input name="interest_rate_pct" type="number" min="0" max="100" step="0.01" placeholder="12.5" required /><i>%</i></span>
+              </label>
+              <label>Application date
+                <input name="application_date" type="date" />
+              </label>
+              <label>Application channel <span>*</span>
+                <select name="application_channel" required>
+                  <option value="" selected disabled>Select channel</option>
+                  <option>mobile app</option><option>branch</option><option>online</option>
+                </select>
+              </label>
+              <label>Has collateral <span>*</span>
+                <select name="has_collateral" required><option value="" selected disabled>Select</option><option>yes</option><option>no</option></select>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span>04</span> Credit history</legend>
+            <div class="fields">
+              <label>Credit score <span>*</span>
+                <input name="credit_score" type="number" min="300" max="850" step="1" placeholder="680" required />
+              </label>
+              <label>Previous loans <span>*</span>
+                <input name="previous_loans" type="number" min="0" step="1" placeholder="2" required />
+              </label>
+              <label>Late payments (last 12 months) <span>*</span>
+                <input name="late_payments_12m" type="number" min="0" step="1" placeholder="1" required />
+              </label>
+            </div>
+          </fieldset>
+
+          <button class="submit-button" type="submit">
+            <span>Assess application</span><span aria-hidden="true">→</span>
+          </button>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <p class="privacy-note"><span aria-hidden="true">⌑</span> Processed in memory. No application details are saved.</p>
+        </form>
+
+        <aside class="result-card" aria-live="polite">
+          <div class="result-top">
+            <div>
+              <p class="eyebrow">ASSESSMENT</p>
+              <h2>Your result</h2>
+            </div>
+            <span class="result-icon" aria-hidden="true">↗</span>
+          </div>
+          <div id="result-empty" class="result-empty">
+            <div class="empty-illustration" aria-hidden="true">
+              <span class="empty-ring"></span><span class="empty-arrow">↗</span>
+            </div>
+            <h3>Ready when you are</h3>
+            <p>Complete the application profile to see the model’s estimate.</p>
+          </div>
+          <div id="result-content" class="result-content" hidden>
+            <div id="risk-indicator" class="risk-indicator">
+              <span class="risk-dot"></span><span id="risk-label"></span>
+            </div>
+            <div class="probability">
+              <span class="probability-label">Estimated default probability</span>
+              <strong id="probability-value">—%</strong>
+            </div>
+            <div class="meter" aria-hidden="true"><span id="probability-meter"></span></div>
+            <p class="result-explanation" id="result-explanation"></p>
+          </div>
+          <div class="model-note">
+            <span class="info-icon" aria-hidden="true">i</span>
+            <p>Model trained on synthetic data. This estimate is not a lending decision or financial advice.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <footer>LOANRISK <span>·</span> PRIVATE BY DESIGN</footer>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
